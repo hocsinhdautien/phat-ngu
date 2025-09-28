@@ -1,0 +1,60 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Text Effect</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Courier New', monospace;
+      color: white;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7eb3;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff4b8b;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 24px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="showText()">Click me</button>
+  <div id="output"></div>
+
+  <script>
+    const text = "phát béo gà from china";
+    let i = 0;
+    function showText() {
+      i = 0;
+      document.getElementById("output").innerHTML = "";
+      const interval = setInterval(() => {
+        if (i < text.length) {
+          document.getElementById("output").innerHTML += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 100); // tốc độ hiện chữ (ms)
+    }
+  </script>
+</body>
+</html>
+```
